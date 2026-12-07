@@ -1,0 +1,55 @@
+name: Deploy portfolio to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '24 5 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      NEXT_PUBLIC_GITHUB_PAGES: 'true'
+      SITE_URL: https://sailxx.github.io
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: node scripts/refresh-github-calendar.mjs
+      - run: npm run build
+      - name: Keep existing public pages and verification files
+        run: |
+          for path in .well-known film icons privacy.html robots.txt yandex_2e7a6d573b4fe380.html LICENSE SECURITY.md; do
+            if [ -e "$path" ]; then
+              cp -a "$path" out/
+            fi
+          done
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: out
+          include-hidden-files: true
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
