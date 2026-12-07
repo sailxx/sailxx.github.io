@@ -9,7 +9,7 @@ export function Footer() {
   return <footer className="footer" id="contact" aria-labelledby="contact-title">
     <div className="wrap">
       <div className="contact">
-        <h2 id="contact-title" className="contact-title"><span className="section-marker">Get in touch</span><span className="contact-cursor" aria-hidden="true">_</span></h2>
+        <h2 id="contact-title" className="contact-title">Get in touch<span className="contact-cursor" aria-hidden="true">_</span></h2>
         {(['Socials', 'Contact'] as const).map(group => (
           <nav key={group} aria-label={group}>
             <p className="contact-label">{group}</p>
