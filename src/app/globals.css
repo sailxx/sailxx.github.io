@@ -172,10 +172,9 @@ a svg { flex: none; }
 .section-marker {
   padding-inline: .09em;
   margin-inline: -.09em;
-  color: #fff;
-  background:
-    linear-gradient(178deg, transparent 30%, #bd1b36 31% 76%, transparent 77%),
-    linear-gradient(181deg, transparent 33%, #861128 34% 81%, transparent 82%) center / 98% 100% no-repeat;
+  color: #1b090e;
+  background: #ffc0ca linear-gradient(178deg, transparent 76%, #ffadbd 77%);
+  border-radius: .07em .025em .09em .035em;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
