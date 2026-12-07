@@ -6,6 +6,7 @@ const nextConfig: NextConfig = {
   output: pages ? "export" : undefined,
   trailingSlash: pages,
   pageExtensions: pages ? ["ts", "tsx"] : ["ts", "tsx", "local.ts"],
+  images: { unoptimized: pages },
   turbopack: {
     rules: {
       "*.css": {
