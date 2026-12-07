@@ -268,7 +268,7 @@ export function MusicPlayer({ published }: { published: StreamTrack[] }) {
 
   return <div className="pocket-layout">
     <div className="section-heading">
-      <h2 className="display" id="music-title" data-reveal>Music</h2>
+      <h2 className="display" id="music-title" data-reveal><span className="section-marker">Music</span></h2>
       <button ref={upload} className="action pocket-upload" type="button" disabled={!ready || busy} onClick={() => picker.current?.click()}><Plus size={18} aria-hidden="true" /> Add tracks</button>
       <input ref={picker} type="file" multiple accept="audio/*,.mp3,.m4a,.aac,.ogg,.opus,.wav,.flac" hidden onChange={importFiles} />
     </div>

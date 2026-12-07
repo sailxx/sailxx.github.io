@@ -43,7 +43,7 @@ export default async function Home() {
 
       <section id="work" className="work" aria-labelledby="work-title">
         <div className="wrap">
-          <h2 className="display work-head" id="work-title" data-reveal>Selected work</h2>
+          <h2 className="display work-head" id="work-title" data-reveal><span className="section-marker">Selected work</span></h2>
           <ProjectList reveal items={projects.filter(project => project.featured).map(({ slug, title, summary, cover, tags }) => ({ slug, title, summary, cover, tags }))} />
           <Link className="action archive-action" href="/projects" data-reveal>
             All projects <ArrowUpRight size={20} aria-hidden="true" />
@@ -54,7 +54,7 @@ export default async function Home() {
       <section id="github" className="work github-section" aria-labelledby="github-title">
         <div className="wrap">
           <div className="section-heading">
-            <h2 className="display" id="github-title" data-reveal>GitHub activity</h2>
+            <h2 className="display" id="github-title" data-reveal><span className="section-marker">GitHub activity</span></h2>
             <a className="text-link" href={`https://github.com/${site.handle}`} data-reveal>@{site.handle} <ArrowUpRight size={17} aria-hidden="true" /></a>
           </div>
           <GitHubCalendar />
@@ -63,7 +63,7 @@ export default async function Home() {
 
       <section id="about" className="about" aria-labelledby="about-title">
         <div className="wrap">
-          <h2 className="display about-title" id="about-title" data-reveal>About &amp; My Setup</h2>
+          <h2 className="display about-title" id="about-title" data-reveal><span className="section-marker">About &amp; My Setup</span></h2>
           <div className="about-content">
             <p className="bio" data-reveal>{site.bio}</p>
             <p className="bio" data-reveal>One of those apps is Okto, a daily planner with a calendar, tasks, and a focus timer. I’m also interested in interface design, games, and building PCs.</p>

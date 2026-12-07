@@ -169,6 +169,16 @@ a svg { flex: none; }
 
 .work, .about { padding-block: clamp(64px, 8vw, 120px); }
 .display { font-size: clamp(38px, 6vw, 83px); font-weight: 660; line-height: .98; letter-spacing: -.065em; }
+.section-marker {
+  padding-inline: .09em;
+  margin-inline: -.09em;
+  color: #fff;
+  background:
+    linear-gradient(178deg, transparent 30%, #bd1b36 31% 76%, transparent 77%),
+    linear-gradient(181deg, transparent 33%, #861128 34% 81%, transparent 82%) center / 98% 100% no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
 .command + h1 { margin-top: 14px; }
 .work-head { margin-bottom: clamp(24px, 4.5vw, 58px); }
 .project-browser { display: grid; grid-template-columns: minmax(0, .86fr) minmax(0, 1fr); align-items: start; gap: clamp(18px, 4vw, 60px); }
@@ -240,13 +250,10 @@ a svg { flex: none; }
 .calendar-retry { min-height: 44px; padding-inline: 16px; border-radius: 999px; background: #2b2b30; color: var(--ink); cursor: pointer; }
 
 .about-title {
-  position: relative;
-  padding-inline-start: .49em;
   font-size: clamp(30px, 5.2vw, 72px);
   font-weight: 520;
   line-height: 1.09;
 }
-.about-title::before { content: ''; position: absolute; top: .76em; left: 0; width: .13em; height: .13em; background: var(--accent); }
 .about-content { max-width: 80ch; margin-top: clamp(18px, 2vw, 28px); color: #d3d3d5; }
 .bio { font-size: clamp(14px, 1.4vw, 17px); line-height: 1.72; }
 .bio + .bio { margin-top: 12px; }
@@ -272,7 +279,7 @@ a svg { flex: none; }
 .footer { padding-block: clamp(32px, 5vw, 65px) 18px; background: #13070b; color: #c4b5ba; font-size: 13px; }
 .contact { display: grid; grid-template-columns: auto repeat(2, minmax(85px, 110px)); justify-content: start; align-items: start; gap: 14px clamp(22px, 4.1vw, 62px); padding-top: clamp(18px, 3vw, 31px); border-top: 1px solid #402630; }
 .contact-title { color: var(--accent); font-size: clamp(30px, 5.1vw, 72px); font-weight: 510; line-height: 1.04; letter-spacing: -.075em; }
-.contact-title span::after { content: ''; display: inline-block; width: .24em; height: .40em; margin-left: .13em; background: currentColor; }
+.contact-cursor::after { content: ''; display: inline-block; width: .24em; height: .40em; margin-left: .13em; background: currentColor; }
 .contact-label { color: #bb9da8; }
 .contact-links a, .top-link, .text-link { display: inline-flex; align-items: center; min-height: 44px; gap: 6px; width: fit-content; }
 .contact-links a { color: var(--ink); font-size: 14px; }
