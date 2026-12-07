@@ -75,6 +75,7 @@ export function Terminal() {
     const result = current.shell.run(command, current.history);
     persist('sessionStorage', historyKey, current.history);
     if (result.changed) persist('localStorage', filesKey, current.shell.save());
+    if (result.matrixPlaying !== undefined) window.dispatchEvent(new CustomEvent('matrix:playback', { detail: result.matrixPlaying }));
 
     const entry = { id: ++counter.current, directory: previousDirectory, input: command, output: result.output, error: result.error };
     setOutput(lines => result.clear ? [] : [...lines.slice(-59), entry]);

@@ -13,7 +13,7 @@ Use npm run lint and npm run build to check the production build. Start it with 
 
 Profile details, contact links, and project entries live in src/content/site.ts. featured controls which projects appear on the home page. Project artwork comes from the respective repositories.
 
-Global colors and layout live in src/app/globals.css. The console sits over falling code. The scene respects reduced motion and can be paused with the control in the lower-right corner.
+Global colors and layout live in src/app/globals.css. The console sits over falling code. The scene respects reduced motion. Use `matrix pause` or `matrix play` in the terminal to control it.
 
 The interactive terminal runs in the browser. Type `help` for commands, `ls projects` to browse the portfolio, or `echo "hello" > ~/sandbox/hello.txt` to create a local file. Use the arrow keys for history and Tab for completion.
 

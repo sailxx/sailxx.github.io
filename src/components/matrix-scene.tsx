@@ -1,20 +1,17 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { Pause, Play } from 'lucide-react';
 import { createMatrixScene } from '@/lib/matrix-art';
 
 export function MatrixScene() {
   const frame = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
-  const button = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const container = frame.current;
     const surface = canvas.current;
-    const control = button.current;
     const pen = surface?.getContext('2d', { alpha: false });
-    if (!container || !surface || !pen || !control) return;
+    if (!container || !surface || !pen) return;
 
     const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
     let draw: ReturnType<typeof createMatrixScene> | undefined;
@@ -40,8 +37,6 @@ export function MatrixScene() {
     }
 
     const updatePlayback = () => {
-      control.dataset.playing = String(playing);
-      control.setAttribute('aria-label', playing ? 'Pause animation' : 'Play animation');
       const running = visible && !document.hidden && playing;
       if (running && !animation) animation = requestAnimationFrame(tick);
       if (!running && animation) {
@@ -63,8 +58,9 @@ export function MatrixScene() {
       draw = createMatrixScene(pen, width, height);
       paint();
     };
-    const toggle = () => {
-      playing = !playing;
+    const setPlayback = (event: Event) => {
+      if (!(event instanceof CustomEvent) || typeof event.detail !== 'boolean') return;
+      playing = event.detail;
       updatePlayback();
     };
 
@@ -78,7 +74,7 @@ export function MatrixScene() {
       updatePlayback();
     }, { threshold: visibilityThreshold });
     observer.observe(container);
-    control.addEventListener('click', toggle);
+    window.addEventListener('matrix:playback', setPlayback);
     preference.addEventListener('change', paint);
     document.addEventListener('visibilitychange', updatePlayback);
 
@@ -86,7 +82,7 @@ export function MatrixScene() {
       cancelAnimationFrame(animation);
       observer.disconnect();
       resizeObserver.disconnect();
-      control.removeEventListener('click', toggle);
+      window.removeEventListener('matrix:playback', setPlayback);
       preference.removeEventListener('change', paint);
       document.removeEventListener('visibilitychange', updatePlayback);
     };
@@ -95,9 +91,5 @@ export function MatrixScene() {
   return <div ref={frame} className="matrix-scene">
     <span className="matrix-fallback" aria-hidden="true">&gt;_</span>
     <canvas ref={canvas} className="matrix-canvas" width={900} height={540} aria-hidden="true" />
-    <button ref={button} className="matrix-control" type="button" aria-label="Pause animation">
-      <Play className="matrix-play-icon" size={18} aria-hidden="true" />
-      <Pause className="matrix-pause-icon" size={18} aria-hidden="true" />
-    </button>
   </div>;
 }

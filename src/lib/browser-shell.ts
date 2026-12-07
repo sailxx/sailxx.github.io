@@ -24,6 +24,7 @@ const commands = {
   tail: 'tail [-n count] [file...]     Print the last lines.',
   whoami: 'whoami                        Print the portfolio username.',
   neofetch: 'neofetch                      Show Vlad’s operating systems and editors.',
+  matrix: 'matrix <pause|play>            Pause or resume the background animation.',
   history: 'history                       List your recent commands.',
   clear: 'clear                         Clear terminal output.',
   open: 'open <project|projects|github|about|setup|music|contact>  Open a portfolio page.',
@@ -31,7 +32,7 @@ const commands = {
 const pages: Record<string, string> = { home: '/', projects: '/projects', work: '/#work', github: '/#github', about: '/#about', setup: '/#setup', music: '/#music', contact: '/#contact' };
 
 type Entry = string | null;
-export type ShellResult = { output: string; clear?: boolean; href?: string; changed?: boolean; error?: boolean };
+export type ShellResult = { output: string; clear?: boolean; href?: string; changed?: boolean; error?: boolean; matrixPlaying?: boolean };
 type Token = { value: string; kind: 'word' | 'pipe' | 'write' | 'append' };
 
 function resolvePath(cwd: string, value: string) {
@@ -263,7 +264,7 @@ export class BrowserShell {
     const requireArgs = (count: number) => {
       if (args.length < count) throw new Error('Usage: ' + commands[command as keyof typeof commands].trim());
     };
-    if (piped && ['cd', 'clear', 'open', 'mkdir', 'touch', 'cp', 'mv', 'rm'].includes(command)) {
+    if (piped && ['cd', 'clear', 'open', 'mkdir', 'touch', 'cp', 'mv', 'rm', 'matrix'].includes(command)) {
       throw new Error(command + ': run this command on its own.');
     }
 
@@ -286,6 +287,11 @@ export class BrowserShell {
       case 'echo': return output(args.join(' '));
       case 'history': return output(history.map((entry, index) => String(index + 1).padStart(3) + '  ' + entry).join('\n'));
       case 'clear': return { output: '', clear: true };
+      case 'matrix': {
+        const [action] = args;
+        if (args.length !== 1 || (action !== 'play' && action !== 'pause')) throw new Error('Usage: matrix <pause|play>');
+        return { output: action === 'play' ? 'Background animation playing.' : 'Background animation paused.', matrixPlaying: action === 'play' };
+      }
       case 'cd': {
         const path = this.path(args[0] ?? '~');
         if (this.entries.get(path) !== null) throw new Error(path + ': directory not found.');

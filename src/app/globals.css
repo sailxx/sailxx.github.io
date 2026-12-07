@@ -166,23 +166,6 @@ a svg { flex: none; }
   letter-spacing: -.2em;
 }
 .matrix-scene[data-ready] .matrix-fallback { display: none; }
-.matrix-control {
-  position: absolute;
-  z-index: 2;
-  right: var(--gutter);
-  bottom: clamp(22px, 4svh, 52px);
-  display: none;
-  width: 44px;
-  height: 44px;
-  place-items: center;
-  border-radius: 50%;
-  background: #0c0c0c;
-  color: var(--accent);
-  cursor: pointer;
-}
-.matrix-scene[data-ready] .matrix-control { display: grid; }
-.matrix-control[data-playing="true"] .matrix-play-icon, .matrix-control:not([data-playing="true"]) .matrix-pause-icon { display: none; }
-.matrix-control:hover, .matrix-control:focus-visible { color: var(--ink); }
 
 .work, .about { padding-block: clamp(64px, 8vw, 120px); }
 .display { font-size: clamp(38px, 6vw, 83px); font-weight: 660; line-height: .98; letter-spacing: -.065em; }
@@ -331,10 +314,10 @@ a svg { flex: none; }
   .subhead:focus-within { animation: none; }
   .terminal-form::before { transition: opacity var(--speed) ease; }
   a svg { transition: transform var(--speed) var(--ease-out); }
-  .action, .terminal-submit, .preview-toggle, .matrix-control {
+  .action, .terminal-submit, .preview-toggle {
     transition: background-color var(--speed) ease, color var(--speed) ease, transform 125ms var(--ease-out);
   }
-  .action:active, .terminal-submit:active, .preview-toggle:active, .matrix-control:active { transform: scale(.96); }
+  .action:active, .terminal-submit:active, .preview-toggle:active { transform: scale(.96); }
   .project-row { transition: background-color var(--speed) ease; }
   .project-row::before { transition: opacity var(--speed) ease; }
   .project-name { transition: color var(--speed) ease; }
