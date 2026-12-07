@@ -36,7 +36,7 @@ jobs:
               cp -a "$path" out/
             fi
           done
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: out
           include-hidden-files: true
